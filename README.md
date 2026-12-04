@@ -1,20 +1,34 @@
-# Daily Stock Market Analyst — FINAL
+# Daily Stock Market Analyst
 
-All-in-one system: FII/DII, all-sector scanning, news+sentiment, dashboard, scanner, strategies, walk-forward backtester, Telegram bot, tests.
+All-in-one research dashboard with FII/DII context, sector stock analysis, news sentiment, technical indicators, trade planning, scanner, walk-forward analysis, and Telegram notifications.
 
-## Run
+## Run locally
 
 ```bash
 pip install -r requirements.txt
-streamlit run app/dashboard.py
+streamlit run dashboard.py
+```
+
+## Run the scanner
+
+```bash
 python run_scanner.py
+```
+
+## Run tests
+
+```bash
 pytest -q
 ```
 
-## Telegram
+## Telegram notifications
+
+Set `TELEGRAM_TOKEN` and `TELEGRAM_CHAT_ID` as environment variables, then run:
 
 ```bash
-export TELEGRAM_TOKEN=your_token
-export TELEGRAM_CHAT_ID=your_chat_id
-python automation/telegram_bot.py
+python telegram_bot.py
 ```
+
+The dashboard and scanner use the Python modules stored in the repository root. This repository does not use `data/`, `core/`, `strategies/`, or `reports/` package directories.
+
+**Disclaimer:** Research and educational tool only. Signals are not guaranteed and are not investment advice.
