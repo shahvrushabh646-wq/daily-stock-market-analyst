@@ -1,1 +1,2 @@
-[tool.vercel]\nentrypoint = "api.index:handler"\n
+[tool.vercel]
+entrypoint = "api.index:handler"
