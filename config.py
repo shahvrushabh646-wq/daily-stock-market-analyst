@@ -1,0 +1,2 @@
+SECTORS={"Banking":["HDFCBANK.NS","ICICIBANK.NS","SBIN.NS","AXISBANK.NS"],"IT":["TCS.NS","INFY.NS","WIPRO.NS","HCLTECH.NS"],"Energy":["RELIANCE.NS","ONGC.NS","IOC.NS"],"Auto":["MARUTI.NS","TATAMOTORS.NS","M&M.NS"],"Metals":["TATASTEEL.NS","HINDALCO.NS","JSWSTEEL.NS"],"Pharma":["SUNPHARMA.NS","DRREDDY.NS","CIPLA.NS"],"FMCG":["ITC.NS","HINDUNILVR.NS","NESTLEIND.NS"],"Infra":["LT.NS","ADANIENT.NS","DLF.NS"]}
+CONFIG={"capital":100000,"risk_per_trade_pct":0.75,"min_risk_reward":2.0,"news_score":0}
