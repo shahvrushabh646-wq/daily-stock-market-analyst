@@ -27,13 +27,13 @@ class handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path.rstrip("/") or "/"
-        if path in ("/api/health", "/health", "/api", "/api/index"):
+        if path in ("/api/health", "/health", "/api", "/api/index") or path.endswith("/health"):
             return self.send_json(200, {"status": "ok", "service": "daily-stock-market-analyst"})
         return self.send_json(404, {"error": "Route not found"})
 
     def do_POST(self):
         path = urlsplit(self.path).path.rstrip("/")
-        if path not in ("/api/analyze", "/analyze", "/api", "/api/index"):
+        if path not in ("/api/analyze", "/analyze", "/api", "/api/index") and not path.endswith("/analyze"):
             return self.send_json(404, {"error": "Route not found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
