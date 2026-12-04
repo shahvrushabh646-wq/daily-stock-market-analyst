@@ -1,7 +1,8 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
 .env
-*.csv
-*.xlsx
+.env.*
+!.env.example
+.pytest_cache/
