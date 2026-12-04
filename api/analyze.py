@@ -34,7 +34,7 @@ def json_safe(value):
 
 class handler(BaseHTTPRequestHandler):
     def _send(self, status, payload):
-        body = json.dumps(payload, default=json_safe, allow_nan=False).encode("utf-8")
+        body = json.dumps(json_safe(payload), allow_nan=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
