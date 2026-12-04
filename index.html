@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Daily Stock Market Analyst</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--line:#26334b;--muted:#91a0b8;--text:#edf3ff;--green:#35d39a;--red:#ff7185;--blue:#7da8ff;--gold:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#1c2b4c 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1240px;margin:auto;padding:28px 22px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4979df,#36d5a0);display:grid;place-items:center;font-size:21px;font-weight:800;color:#08101d}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.title{font-size:22px;font-weight:750;letter-spacing:-.03em}.status{font-size:12px;color:var(--green);border:1px solid #245b4c;background:#102b29;border-radius:30px;padding:7px 11px}.intro{margin:0 0 20px;color:var(--muted)}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px}.panel{background:linear-gradient(180deg,rgba(23,34,56,.96),rgba(18,26,45,.96));border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 14px 40px #0002}.panel h2{font-size:15px;margin:0 0 16px}.field{margin:0 0 15px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}select,input{width:100%;background:#0c1425;color:var(--text);border:1px solid #34435d;border-radius:10px;padding:11px 12px;font:inherit;outline:none}select:focus,input:focus{border-color:var(--blue)}button{width:100%;border:0;border-radius:11px;padding:12px 15px;background:linear-gradient(100deg,#5d88ed,#39cda2);color:#08121e;font-weight:800;font-size:14px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.hint{font-size:11px;color:var(--muted);margin-top:12px}.main{display:grid;gap:16px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{background:#101a2c;border:1px solid var(--line);border-radius:13px;padding:15px}.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.metric strong{font-size:20px;letter-spacing:-.03em}.decision{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--gold)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.section-head h2{margin:0}.muted{color:var(--muted);font-size:12px}.empty{min-height:280px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:35px}.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:5px}.hidden{display:none!important}.chart{width:100%;height:260px;display:block}.chart-legend{display:flex;gap:15px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.list{display:grid;gap:9px;margin:0;padding:0;list-style:none}.list li{background:#0e1728;border:1px solid #26334b;border-radius:10px;padding:10px 12px}.news a{color:#dbe7ff;text-decoration:none}.news a:hover{color:var(--blue)}.news-meta{color:var(--muted);font-size:11px;margin-top:3px}.report{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1424;border:1px solid var(--line);border-radius:11px;padding:14px;color:#c6d3e8;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:320px;overflow:auto}.error{color:#ff9aaa;background:#351a28;border:1px solid #74364b;padding:12px;border-radius:10px;margin-top:12px}.disclaimer{margin-top:18px;color:#7888a3;font-size:11px;text-align:center}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}.wrap{padding:20px 14px 40px}}@media(max-width:420px){.metrics{gap:8px}.metric{padding:11px}.metric strong{font-size:17px}.title{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">↗</div><div><div class="eyebrow">Market intelligence</div><div class="title">Daily Stock Market Analyst</div></div></div><div class="status" id="apiStatus">● Checking API</div></header>
+<p class="intro">Technical setup, institutional activity and market news — in one research dashboard.</p>
+<div class="layout">
+<aside class="panel"><h2>Analysis settings</h2>
+<div class="field"><label for="sector">Sector</label><select id="sector"></select></div>
+<div class="field"><label for="symbol">Stock</label><select id="symbol"></select></div>
+<div class="field"><label for="capital">Available capital (₹)</label><input id="capital" type="number" min="1000" max="100000000" step="1000" value="100000"></div>
+<button id="analyze">Analyze stock <span>→</span></button><div id="error" class="error hidden"></div>
+<p class="hint">Uses Yahoo Finance market data and available public institutional/news sources. Data may be delayed or unavailable.</p>
+</aside>
+<main class="main">
+<section class="panel" id="welcome"><div class="empty"><div><b>Your market analysis starts here</b>Choose a sector and stock, then select Analyze stock to load the latest available data.</div></div></section>
+<section class="panel hidden" id="results">
+<div class="section-head"><div><h2 id="stockTitle">—</h2><div class="muted" id="asOf">—</div></div><div class="decision" id="decision">—</div></div>
+<div class="metrics">
+<div class="metric"><small>Strategy score</small><strong id="score">—</strong></div>
+<div class="metric"><small>Entry reference</small><strong id="entry">—</strong></div>
+<div class="metric"><small>Stop loss</small><strong id="stop">—</strong></div>
+<div class="metric"><small>Position quantity</small><strong id="quantity">—</strong></div>
+<div class="metric"><small>Target 1</small><strong id="t1">—</strong></div>
+<div class="metric"><small>Target 2</small><strong id="t2">—</strong></div>
+<div class="metric"><small>Target 3</small><strong id="t3">—</strong></div>
+<div class="metric"><small>Risk / reward</small><strong id="rr">—</strong></div>
+</div>
+</section>
+<section class="panel hidden" id="chartPanel"><div class="section-head"><h2>Price trend</h2><span class="muted">Daily · last 100 sessions</span></div><svg class="chart" id="chart" viewBox="0 0 900 260" preserveAspectRatio="none" role="img" aria-label="Daily closing price with EMA20 and EMA50"></svg><div class="chart-legend"><span><i class="dot" style="background:#edf3ff"></i>Close</span><span><i class="dot" style="background:#f4c66a"></i>EMA20</span><span><i class="dot" style="background:#7da8ff"></i>EMA50</span></div></section>
+<section class="panel hidden" id="signals"><h2>Analysis reasons</h2><ul class="list" id="reasons"></ul><div class="muted" id="flow" style="margin-top:12px"></div></section>
+<section class="panel hidden" id="newsPanel"><h2>Latest stock news</h2><ul class="list news" id="news"></ul></section>
+<section class="panel hidden" id="reportPanel"><div class="section-head"><h2>Daily research report</h2><button id="copyReport" style="width:auto;padding:8px 12px;font-size:12px">Copy report</button></div><pre class="report" id="report"></pre></section>
+</main></div>
+<p class="disclaimer">Research and educational use only. Signals are not guaranteed. Verify prices, liquidity and risk independently; this is not investment advice.</p>
+</div>
+<script>
+const sectors={"Banking":["HDFCBANK.NS","ICICIBANK.NS","SBIN.NS","AXISBANK.NS"],"IT":["TCS.NS","INFY.NS","WIPRO.NS","HCLTECH.NS"],"Energy":["RELIANCE.NS","ONGC.NS","IOC.NS"],"Auto":["MARUTI.NS","TATAMOTORS.NS","M&M.NS"],"Metals":["TATASTEEL.NS","HINDALCO.NS","JSWSTEEL.NS"],"Pharma":["SUNPHARMA.NS","DRREDDY.NS","CIPLA.NS"],"FMCG":["ITC.NS","HINDUNILVR.NS","NESTLEIND.NS"],"Infra":["LT.NS","ADANIENT.NS","DLF.NS"]};
+const $=id=>document.getElementById(id), money=v=>v==null?"—":"₹"+Number(v).toLocaleString("en-IN",{maximumFractionDigits:2});
+function fillStocks(){const s=$("sector").value;$("symbol").innerHTML=sectors[s].map(x=>'<option value="'+x+'">'+x.replace(".NS","")+'</option>').join("")}
+Object.keys(sectors).forEach(s=>$("sector").add(new Option(s,s)));$("sector").addEventListener("change",fillStocks);fillStocks();
+async function health(){try{const r=await fetch("/api/health");if(!r.ok)throw Error();$("apiStatus").textContent="● API online"}catch{$("apiStatus").textContent="● API unavailable";$("apiStatus").style.color="#ff7185"}}
+health();
+$("analyze").addEventListener("click",async()=>{const btn=$("analyze"),err=$("error");err.classList.add("hidden");btn.disabled=true;btn.textContent="Analyzing…";$("welcome").classList.remove("hidden");$("welcome").querySelector(".empty").innerHTML="<div><b>Fetching market data…</b>Collecting price history, indicators, institutional activity and news.</div>";["results","chartPanel","signals","newsPanel","reportPanel"].forEach(id=>$(id).classList.add("hidden"));try{const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sector:$("sector").value,symbol:$("symbol").value,capital:Number($("capital").value)})});const data=await response.json();if(!response.ok)throw Error(data.error||"Analysis failed");render(data)}catch(e){$("welcome").classList.remove("hidden");$("welcome").querySelector(".empty").innerHTML="<div><b>Unable to complete analysis</b>Check your selection and try again.</div>";err.textContent=e.message;err.classList.remove("hidden")}finally{btn.disabled=false;btn.innerHTML='Analyze stock <span>→</span>'}});
+function render(d){$("welcome").classList.add("hidden");["results","chartPanel","signals","newsPanel","reportPanel"].forEach(id=>$(id).classList.remove("hidden"));$("stockTitle").textContent=d.symbol.replace(".NS","")+" · "+d.sector;$("asOf").textContent="Latest available daily candle: "+(d.data_as_of?new Date(d.data_as_of).toLocaleString("en-IN"):"not available");$("decision").textContent=d.decision;$("score").textContent=d.score+"/100";$("entry").textContent=money(d.entry);$("stop").textContent=money(d.stop_loss);$("quantity").textContent=Number(d.quantity).toLocaleString("en-IN");$("t1").textContent=money(d.targets[0]);$("t2").textContent=money(d.targets[1]);$("t3").textContent=money(d.targets[2]);$("rr").textContent="1:"+d.risk_reward;drawChart(d.chart||[]);$("reasons").innerHTML=(d.reasons.length?d.reasons:["No strong technical signals detected"]).map(x=>"<li>"+esc(x)+"</li>").join("");$("flow").textContent="FII net: "+Number(d.fii).toFixed(2)+" · DII net: "+Number(d.dii).toFixed(2)+" · Source: "+d.flow_source+((d.institutional_notes||[]).length?" · "+d.institutional_notes.join(", "):"");$("news").innerHTML=(d.news||[]).length?d.news.map(n=>'<li><a href="'+safeUrl(n.link)+'" target="_blank" rel="noopener">'+esc(n.title)+'</a><div class="news-meta">Sentiment score: '+n.score+(n.published?" · "+esc(n.published):"")+'</div></li>').join(""):"<li>No news items returned by the provider.</li>";$("report").textContent=d.report;$("copyReport").onclick=()=>navigator.clipboard.writeText(d.report).then(()=>$("copyReport").textContent="Copied");}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(s){try{const u=new URL(s);return u.protocol==="https:"?u.href:"#"}catch{return "#"}}
+function drawChart(rows){const svg=$("chart");if(!rows.length){svg.innerHTML="";return}const W=900,H=260,p=18,values=rows.flatMap(r=>[r.close,r.ema20,r.ema50].filter(v=>v!=null));let lo=Math.min(...values),hi=Math.max(...values);if(lo===hi){lo-=1;hi+=1}const x=i=>p+i*(W-2*p)/Math.max(1,rows.length-1),y=v=>H-p-(v-lo)*(H-2*p)/(hi-lo);const line=key=>rows.map((r,i)=>r[key]==null?null:[x(i),y(r[key])]).filter(Boolean).map((pt,i)=>((i?"L":"M")+pt[0].toFixed(1)+","+pt[1].toFixed(1))).join(" ");svg.innerHTML='<path d="'+line("close")+'" fill="none" stroke="#edf3ff" stroke-width="2.2"/><path d="'+line("ema20")+'" fill="none" stroke="#f4c66a" stroke-width="1.6"/><path d="'+line("ema50")+'" fill="none" stroke="#7da8ff" stroke-width="1.6"/>'}
+</script>
+</body>
+</html>
