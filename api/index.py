@@ -2,6 +2,7 @@ import json
 import math
 from datetime import date, datetime
 from http.server import BaseHTTPRequestHandler
+from urllib.parse import urlsplit
 
 
 def json_safe(value):
@@ -25,12 +26,14 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path.rstrip("/") in ("/api/health", "/health", "/api"):
+        path = urlsplit(self.path).path.rstrip("/") or "/"
+        if path in ("/api/health", "/health", "/api", "/api/index"):
             return self.send_json(200, {"status": "ok", "service": "daily-stock-market-analyst"})
         return self.send_json(404, {"error": "Route not found"})
 
     def do_POST(self):
-        if self.path.rstrip("/") not in ("/api/analyze", "/analyze", "/api"):
+        path = urlsplit(self.path).path.rstrip("/")
+        if path not in ("/api/analyze", "/analyze", "/api", "/api/index"):
             return self.send_json(404, {"error": "Route not found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
