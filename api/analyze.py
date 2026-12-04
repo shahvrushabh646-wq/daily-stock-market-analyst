@@ -29,6 +29,11 @@ def json_safe(value):
 
 
 class handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.rstrip("/") in ("/api/health", "/api/analyze", "/health", "/"):
+            return self._send(200, {"status": "ok", "service": "daily-stock-market-analyst"})
+        return self._send(404, {"error": "Route not found"})
+
     def _send(self, status, payload):
         body = json.dumps(payload, default=json_safe, allow_nan=False).encode("utf-8")
         self.send_response(status)
