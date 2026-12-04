@@ -28,12 +28,13 @@ def get_block_deals():
 
 def institutional_score(symbol, bulk, block):
     clean_symbol = symbol.replace(".NS", "").upper()
-    score = 0
     notes = []
+    found = False
     for frame, label in ((bulk, "Bulk deal"), (block, "Block deal")):
         if frame is not None and not frame.empty and "Symbol" in frame.columns:
             matches = frame[frame["Symbol"].astype(str).str.upper() == clean_symbol]
             if not matches.empty:
-                score += 10
-                notes.append(f"{label} activity")
-    return score, notes
+                found = True
+                notes.append(f"{label} activity detected; buy/sell direction requires transaction-level verification")
+    # Deal presence is not inherently bullish or bearish; never award a positive score without direction.
+    return (1 if found else 0), notes
