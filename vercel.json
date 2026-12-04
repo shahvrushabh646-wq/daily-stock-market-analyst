@@ -1,8 +1,11 @@
 {
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "/api/analyze"
+    }
+  ],
   "functions": {
-    "api/health.py": {
-      "maxDuration": 10
-    },
     "api/analyze.py": {
       "maxDuration": 60
     }
