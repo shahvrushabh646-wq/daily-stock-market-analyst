@@ -32,7 +32,9 @@ def evaluate(daily, intraday=None, fii=0, dii=0, inst=0, news=0):
         if detected:
             score += 5
             reasons.append(f"Candle: {pattern}")
-    if fii > 0 or dii > 0:
+    fii_value = float(fii or 0)
+    dii_value = float(dii or 0)
+    if fii_value > 0 or dii_value > 0:
         score += 5
         reasons.append("FII/DII supportive")
     if inst > 0:
