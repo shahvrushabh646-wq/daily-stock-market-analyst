@@ -14,13 +14,21 @@ if ROOT not in sys.path:
 def json_safe(value):
     if isinstance(value, (datetime, date)):
         return value.isoformat()
+    if value is None or isinstance(value, (str, bool, int)):
+        return value
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, dict):
+        return {str(key): json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(item) for item in value]
+    if hasattr(value, "tolist"):
+        return json_safe(value.tolist())
     if hasattr(value, "item"):
         try:
             return json_safe(value.item())
         except (ValueError, TypeError):
             pass
-    if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
-        return None
     raise TypeError("Cannot serialize " + type(value).__name__)
 
 
