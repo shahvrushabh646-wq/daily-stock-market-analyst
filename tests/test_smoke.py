@@ -53,7 +53,7 @@ class SmokeTests(unittest.TestCase):
 
     def test_json_serialization(self):
         payload = {"date": datetime(2026, 12, 4), "score": np.int64(5), "missing": float("nan")}
-        encoded = json.dumps(payload, default=json_safe, allow_nan=False)
+        encoded = json.dumps(json_safe(payload), allow_nan=False)
         self.assertIn("2026-12-04", encoded)
         self.assertIn('"score": 5', encoded)
         self.assertIn('"missing": null', encoded)
