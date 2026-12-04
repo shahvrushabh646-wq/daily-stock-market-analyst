@@ -18,8 +18,9 @@ def run():
             try:
                 daily = get_daily_data(symbol)
                 intraday = get_intraday_data(symbol)
-                if daily.empty:
+                if daily is None or daily.empty:
                     continue
+                daily.attrs["symbol"] = symbol
                 institutional, _ = institutional_score(symbol, bulk, block)
                 news_score, items = get_news(symbol, limit=5)
                 result = evaluate(daily, intraday, fii, dii, institutional, news_score)
@@ -29,6 +30,7 @@ def run():
                     CONFIG["capital"],
                     CONFIG["risk_per_trade_pct"],
                     CONFIG["min_risk_reward"],
+                    score=result["score"],
                 )
                 results.append((sector, result, trade_plan, items))
             except Exception as exc:
