@@ -1,18 +1,39 @@
+from io import StringIO
+
 import pandas as pd
-BULK="https://archives.nseindia.com/content/equities/bulk.csv"
-BLOCK="https://archives.nseindia.com/content/equities/block.csv"
+import requests
+
+HEADERS = {"User-Agent": "Mozilla/5.0 DailyStockMarketAnalyst/1.0"}
+BULK = "https://archives.nseindia.com/content/equities/bulk.csv"
+BLOCK = "https://archives.nseindia.com/content/equities/block.csv"
+
 
 def _safe_csv(url):
-    try:return pd.read_csv(url)
-    except Exception:return pd.DataFrame()
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=8)
+        response.raise_for_status()
+        return pd.read_csv(StringIO(response.text))
+    except Exception as exc:
+        print("Institutional CSV fetch failed:", repr(exc))
+        return pd.DataFrame()
 
-def get_bulk_deals():return _safe_csv(BULK)
-def get_block_deals():return _safe_csv(BLOCK)
 
-def institutional_score(symbol,bulk,block):
-    sym=symbol.replace(".NS","").upper();score=0;notes=[]
-    for df,label in [(bulk,"Bulk deal"),(block,"Block deal")]:
-        if not df.empty and "Symbol" in df.columns:
-            m=df[df.Symbol.astype(str).str.upper()==sym]
-            if not m.empty:score+=10;notes.append(f"{label} activity")
-    return score,notes
+def get_bulk_deals():
+    return _safe_csv(BULK)
+
+
+def get_block_deals():
+    return _safe_csv(BLOCK)
+
+
+def institutional_score(symbol, bulk, block):
+    clean_symbol = symbol.replace(".NS", "").upper()
+    score = 0
+    notes = []
+    for frame, label in ((bulk, "Bulk deal"), (block, "Block deal")):
+        if frame is not None and not frame.empty and "Symbol" in frame.columns:
+            matches = frame[frame["Symbol"].astype(str).str.upper() == clean_symbol]
+            if not matches.empty:
+                score += 10
+                notes.append(f"{label} activity")
+    return score, notes
