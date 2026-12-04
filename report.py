@@ -1,11 +1,13 @@
 def daily_report(r,p,f,d,source="",news_items=None):
     reasons="\n".join(f"- {x}" for x in r["reasons"]) or "- No setup"
     news="\n".join(f"- {x['title']} (score {x['score']})" for x in (news_items or [])) or "- No major news"
-    bias="BULLISH" if f>0 or d>0 else "BEARISH"
+    bias = "BULLISH" if (f or 0)>0 or (d or 0)>0 else ("BEARISH" if (f or 0)<0 or (d or 0)<0 else "NEUTRAL / FLOWS UNAVAILABLE")
+    fii_text = f"{f:+.2f} crore" if f is not None else "Unavailable (not verified)"
+    dii_text = f"{d:+.2f} crore" if d is not None else "Unavailable (not verified)"
     return f"""DATE: TODAY
 MARKET BIAS: {bias}
-FII NET: {f:+.2f} crore
-DII NET: {d:+.2f} crore
+FII NET: {fii_text}
+DII NET: {dii_text}
 DATA SOURCE: {source}
 
 TOP STOCK: {r['symbol']}
